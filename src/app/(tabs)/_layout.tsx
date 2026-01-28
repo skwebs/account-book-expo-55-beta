@@ -2,6 +2,12 @@ import { useUser } from "@clerk/clerk-expo";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Redirect, Tabs } from "expo-router";
 
+function formatTitle(routeName: string) {
+  return routeName
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 export default function Layout() {
   const { isSignedIn, isLoaded } = useUser();
 
@@ -10,7 +16,11 @@ export default function Layout() {
   if (!isSignedIn) return <Redirect href={"/sign-in"} />;
 
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={({ route }) => ({
+        title: formatTitle(route.name),
+      })}
+    >
       <Tabs.Screen
         name="index"
         options={{
@@ -26,12 +36,12 @@ export default function Layout() {
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="settings"
         options={{
-          title: "Profile",
+          title: "Settings",
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons
-              name={focused ? "person-sharp" : "person-outline"}
+              name={focused ? "settings-sharp" : "settings-outline"}
               color={color}
               size={size}
             />
